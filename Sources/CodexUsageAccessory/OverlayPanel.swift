@@ -139,6 +139,11 @@ public final class OverlayPanel: NSPanel, NSWindowDelegate {
             moveClassifier.interruptProgrammaticAnimation(at: interruptedFrame)
             setFrame(interruptedFrame, display: true)
         }
+        if event.type == .leftMouseDown, isMovable, isMovableByWindowBackground,
+           contentView?.hitTest(event.locationInWindow)?.mouseDownCanMoveWindow == true {
+            performDrag(with: event)
+            return
+        }
         super.sendEvent(event)
     }
 
